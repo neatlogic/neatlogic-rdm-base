@@ -12,6 +12,8 @@
 
 package neatlogic.framework.rdm.dto;
 
+import com.alibaba.fastjson.JSONObject;
+import com.alibaba.fastjson.annotation.JSONField;
 import neatlogic.framework.common.constvalue.ApiParamType;
 import neatlogic.framework.rdm.enums.core.AppTypeManager;
 import neatlogic.framework.restful.annotation.EntityField;
@@ -29,6 +31,36 @@ public class ProjectTemplateVo {
     private Integer isActive;
     @EntityField(name = "nfrd.projecttemplatevo.entityfield.name.apptypelist", type = ApiParamType.JSONARRAY)
     private List<ProjectTemplateAppTypeVo> appTypeList;
+
+    @EntityField(name = "common.config", type = ApiParamType.JSONOBJECT)
+    private JSONObject config;
+
+    /** 旧模板没有项目级扩展配置，读取时提供空对象。 */
+    public JSONObject getConfig() {
+        if (config == null) {
+            config = new JSONObject();
+        }
+        return config;
+    }
+
+    public void setConfig(JSONObject config) {
+        this.config = config;
+    }
+
+    /** 没有配置时保持数据库空值，避免旧模板被无意义地改写。 */
+    @JSONField(serialize = false)
+    public String getConfigStr() {
+        if (config == null || config.isEmpty()) {
+            return null;
+        }
+        return config.toJSONString();
+    }
+
+    /** 仅供数据库映射使用，接口使用结构化的 config。 */
+    @JSONField(deserialize = false)
+    public void setConfigStr(String configStr) {
+        this.config = JSONObject.parseObject(configStr);
+    }
 
     public Long getId() {
         if (id == null) {
