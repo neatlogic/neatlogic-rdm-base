@@ -53,6 +53,8 @@ public interface RdmEventMapper {
     RdmEventPluginVo getPluginByName(String name);
     /** 查询应用内全部配置，供服务组装树和按事件统计根节点。 */
     List<RdmEventHandlerVo> getHandlerListByApp(@Param("projectId") Long projectId, @Param("appId") Long appId);
+    /** 同步持有应用锁后使用当前读，避免事务此前预检的快照遮蔽新提交的项目设置。 */
+    List<RdmEventHandlerVo> getHandlerListByAppForUpdate(@Param("projectId") Long projectId, @Param("appId") Long appId);
     /** 锁定真实应用行，串行化同一应用的配置变更。 */
     Long lockEventApp(@Param("projectId") Long projectId, @Param("appId") Long appId);
     /** 删除已校验归属的单个配置，子树由服务明确遍历。 */
@@ -63,6 +65,8 @@ public interface RdmEventMapper {
     void insertHandler(RdmEventHandlerVo handlerVo);
     /** 只更新当前项目应用中的已有节点，保持唯一标识归属不变。 */
     void updateHandler(RdmEventHandlerVo handlerVo);
+    /** 仅在模板同步确认绑定时写入空来源，绑定不得改变插件归属、类型和事件。 */
+    int bindTemplateHandler(RdmEventHandlerVo handlerVo);
     /** 保存事件配置。 */
     void saveHandler(RdmEventHandlerVo handlerVo);
     /** 保存插件全局配置。 */

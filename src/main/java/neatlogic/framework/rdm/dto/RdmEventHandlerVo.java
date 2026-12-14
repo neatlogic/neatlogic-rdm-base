@@ -52,6 +52,20 @@ public class RdmEventHandlerVo implements Serializable {
 
     @EntityField(name = "配置引用标识", type = ApiParamType.STRING)
     private String uuid;
+    @EntityField(name = "来源模板插件节点标识", type = ApiParamType.STRING)
+    private String templateUuid;
+    @EntityField(name = "待补齐原因", type = ApiParamType.STRING)
+    private String pendingReason;
+
+    /** 项目独立新增的插件没有来源。 */
+    public String getTemplateUuid() { return templateUuid; }
+    /** 由模板导入服务设置来源，项目编辑时沿用数据库值。 */
+    public void setTemplateUuid(String templateUuid) { this.templateUuid = templateUuid; }
+    /** 根节点汇总子树中未补齐的资源。 */
+    public String getPendingReason() { return pendingReason; }
+    /** 完成整树校验后才允许清除待补齐标记。 */
+    public void setPendingReason(String pendingReason) { this.pendingReason = pendingReason; }
+
     @EntityField(name = "父配置引用标识", type = ApiParamType.STRING)
     private String parentUuid;
     @EntityField(name = "子配置列表", type = ApiParamType.JSONARRAY)

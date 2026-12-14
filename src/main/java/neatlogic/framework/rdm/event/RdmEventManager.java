@@ -88,6 +88,8 @@ public class RdmEventManager {
             return Collections.emptyList();
         }
         List<RdmEventHandlerVo> sorted = sortHandlers(roots);
+        // 根节点记录整条规则的待补齐状态，先隔离再校验，否则无效配置会阻断同事件的其他规则。
+        sorted.removeIf(root -> root.getPendingReason() != null);
         for (RdmEventHandlerVo root : sorted) {
             if (root.getParentId() != null && root.getParentId() != 0L) {
                 throw new RdmEventRootConfigurationInvalidException();
@@ -275,6 +277,9 @@ public class RdmEventManager {
             return object;
         }
         List<RdmEventHandlerVo> sorted = sortHandlers(handlers);
+        // 执行入口同样忽略待补齐规则，防止绕过正常加载流程直接提交。
+        sorted.removeIf(root -> root.getPendingReason() != null);
+        if (sorted.isEmpty()) { return object; }
         if (!RdmEventRuntimeCapabilityFactory.isAvailable()) {
             recordCapabilityStopped(projectId, appId, sorted.get(0), event, object);
             return object;

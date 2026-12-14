@@ -89,6 +89,16 @@ public class ProjectTemplateVo {
         this.isActive = isActive;
     }
 
+    /** 持久化时保留未安装模块的应用，禁止接口直接读写未过滤的列表。 */
+    @JSONField(serialize = false, deserialize = false)
+    public List<ProjectTemplateAppTypeVo> getStoredApps() {
+        return appTypeList;
+    }
+
+    public void setStoredApps(List<ProjectTemplateAppTypeVo> storedApps) {
+        this.appTypeList = storedApps;
+    }
+
     public List<ProjectTemplateAppTypeVo> getAppTypeList() {
         if (CollectionUtils.isNotEmpty(appTypeList)) {
             appTypeList.removeIf(d -> !AppTypeManager.isContain(d.getAppType()));

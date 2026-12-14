@@ -1,7 +1,7 @@
 {
   "auth": {
     "project_template_manage": {
-      "description": "对项目模板进行添加、修改、删除操作，把项目另存为项目模板。",
+      "description": "管理项目模板、将项目另存为模板、预览并同步关联项目配置、查看同步记录和重试失败项目。",
       "name": "项目模板管理权限"
     },
     "rdm_base": {

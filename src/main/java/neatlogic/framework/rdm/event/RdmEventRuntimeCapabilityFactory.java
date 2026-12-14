@@ -39,6 +39,15 @@ public class RdmEventRuntimeCapabilityFactory extends ModuleInitializedListenerB
         return provider != null && provider.isAvailable();
     }
 
+    /** 旧版提供方未实现模板契约时也按不可用处理，避免暴露历史配置。 */
+    public static RdmTemplateEventService templateService() {
+        IRdmEventRuntimeCapability provider = capability;
+        if (provider instanceof RdmTemplateEventService && provider.isAvailable()) {
+            return (RdmTemplateEventService) provider;
+        }
+        return null;
+    }
+
     /** 配置管理及插件执行不得绕过统一能力检查。 */
     public static void requireAvailable() {
         if (!isAvailable()) { throw new RdmEventCapabilityUnavailableException(); }

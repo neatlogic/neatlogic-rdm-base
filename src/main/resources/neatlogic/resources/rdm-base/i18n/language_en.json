@@ -1,7 +1,7 @@
 {
   "auth": {
     "project_template_manage": {
-      "description": "Add, modify, and delete project templates, and save projects as templates.",
+      "description": "Manage project templates, save projects as templates, preview and sync linked project settings, view sync history and retry failed projects.",
       "name": "Project Template Management Permission"
     },
     "rdm_base": {
