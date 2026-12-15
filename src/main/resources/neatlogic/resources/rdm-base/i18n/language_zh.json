@@ -32,7 +32,7 @@
     },
     "project_manage": {
       "getauthdisplayname": "项目管理权限",
-      "getauthintroduction": "重新打开项目"
+      "getauthintroduction": "管理所有项目的配置和成员，关闭、重新打开和删除项目。另存为模板需具备项目模板管理权限。"
     },
     "template_manage": {
       "getauthdisplayname": "项目模板管理权限",

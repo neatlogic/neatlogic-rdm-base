@@ -32,7 +32,7 @@
     },
     "project_manage": {
       "getauthdisplayname": "Project Management Permission",
-      "getauthintroduction": "Reopen projects."
+      "getauthintroduction": "Manage settings and members for all projects, and close, reopen, or delete projects. Saving a project as a template requires project template management permission."
     },
     "template_manage": {
       "getauthdisplayname": "Project Template Management Permissions",
